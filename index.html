@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>埼玉私立高校 受験ナビ｜確約タイムライン＆高校マッチング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #16243F;
+    --navy2: #1e3460;
+    --amber: #F59E0B;
+    --amber-light: #FCD34D;
+    --green: #10B981;
+    --green-deep: #059669;
+    --red: #EF4444;
+    --blue-muted: #93A8C8;
+    --bg: #EEF3FA;
+    --card: #FFFFFF;
+    --border: #D8E2F0;
+    --text: #16243F;
+    --text-muted: #6B7FA3;
+    --mono: 'DM Mono', monospace;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5;
+  }
+
+  header {
+    background: var(--navy); color: white; padding: 0 24px; height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 14px rgba(0,0,0,.28);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: .03em; }
+  .logo-icon { width: 30px; height: 30px; background: var(--amber); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .logo-badge { background: rgba(245,158,11,.18); color: var(--amber-light); font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 5px; letter-spacing: .05em; }
+  .header-right { display: flex; align-items: center; gap: 14px; }
+  .header-meta { font-family: var(--mono); font-size: 11px; color: var(--blue-muted); }
+  .help-btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: white; font-size: 12px; padding: 6px 13px; border-radius: 7px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all .2s; font-family: inherit; }
+  .help-btn:hover { background: rgba(255,255,255,.2); }
+
+  .layout { display: grid; grid-template-columns: 410px 1fr; }
+
+  .timeline-pane { background: var(--navy); color: white; padding: 22px 22px 40px; overflow-y: auto; max-height: calc(100vh - 58px); position: sticky; top: 58px; }
+  .pane-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .pane-title { font-size: 13px; font-weight: 700; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; }
+  .pane-title .ic { font-size: 16px; }
+  .grade-selector {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px; padding: 11px 13px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .grade-label { font-size: 12px; color: var(--blue-muted); font-weight: 700; white-space: nowrap; }
+  .grade-btns { display: flex; gap: 5px; }
+  .grade-btn {
+    font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 7px; cursor: pointer;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    color: var(--blue-muted); transition: all .18s; font-family: inherit;
+  }
+  .grade-btn:hover { background: rgba(255,255,255,.14); color: white; }
+  .grade-btn.active { background: var(--amber); border-color: var(--amber); color: var(--navy); }
+  .reset-btn { background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.3); color: #FCA5A5; font-size: 11px; padding: 5px 11px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all .2s; font-family: inherit; }
+  .reset-btn:hover { background: rgba(239,68,68,.28); }
+
+  /* countdown panel */
+  .countdown-panel {
+    background: linear-gradient(135deg, #2A1F0A 0%, #3D2D0E 100%);
+    border: 1px solid rgba(245,158,11,.4); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 16px;
+  }
+  .cd-goal-label {
+    font-size: 10px; color: var(--amber); letter-spacing: .1em;
+    display: flex; align-items: center; gap: 5px; margin-bottom: 8px;
+  }
+  .cd-main { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .cd-days { font-family: var(--mono); font-size: 42px; font-weight: 500; color: var(--amber-light); line-height: 1; }
+  .cd-days-unit { font-size: 14px; color: white; font-weight: 700; }
+  .cd-goal-name { font-size: 12px; color: var(--blue-muted); margin-bottom: 12px; }
+  .cd-goal-name b { color: white; }
+  .cd-stats { display: flex; gap: 10px; }
+  .cd-stat {
+    flex: 1; background: rgba(255,255,255,.05); border-radius: 8px; padding: 9px 11px;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .cd-stat-num { font-family: var(--mono); font-size: 20px; font-weight: 500; color: white; line-height: 1.1; }
+  .cd-stat-num.amber { color: var(--amber-light); }
+  .cd-stat-num.green { color: #6EE7B7; }
+  .cd-stat-label { font-size: 10px; color: var(--blue-muted); margin-top: 3px; }
+  .cd-passed { color: #6EE7B7; }
+
+  .progress-wrap { margin-bottom: 18px; }
+  .progress-bar-bg { height: 6px; background: rgba(255,255,255,.1); border-radius: 4px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--green), var(--amber)); border-radius: 4px; transition: width .4s; }
+  .progress-label { font-size: 11px; color: var(--blue-muted); margin-top: 6px; font-family: var(--mono); }
+
+  .today-banner { background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(245,158,11,.04)); border: 1px solid rgba(245,158,11,.35); border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; }
+  .today-banner .tb-label { font-size: 10px; color: var(--amber); letter-spacing: .1em; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+  .today-banner strong { display: block; font-size: 14px; color: white; margin-bottom: 3px; }
+  .today-banner span.desc { font-size: 11px; color: var(--amber-light); line-height: 1.5; }
+
+  .phase-tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+  .phase-tab { font-size: 11px; padding: 5px 11px; border-radius: 20px; border: 1px solid rgba(255,255,255,.15); color: var(--blue-muted); cursor: pointer; transition: all .2s; background: none; font-family: inherit; display: flex; align-items: center; gap: 4px; }
+  .phase-tab.active, .phase-tab:hover { background: var(--amber); border-color: var(--amber); color: var(--navy); font-weight: 700; }
+
+  .timeline { position: relative; padding-left: 22px; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 4px; bottom: 4px; width: 2px; background: linear-gradient(to bottom, var(--amber) 0%, rgba(147,168,200,.18) 100%); }
+  .tl-month { font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: .08em; margin: 18px 0 10px; padding-left: 2px; display: flex; align-items: center; gap: 6px; }
+  .tl-item { position: relative; margin-bottom: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 9px; padding: 11px 12px 11px 13px; cursor: pointer; transition: all .2s; }
+  .tl-item:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.16); transform: translateX(2px); }
+  .tl-item::before { content: ''; position: absolute; left: -19px; top: 14px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--navy); }
+  .tl-item.done::before { background: var(--green); border-color: var(--green); }
+  .tl-item.today::before { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 0 4px rgba(245,158,11,.3); animation: pulse 2s infinite; }
+  .tl-item.upcoming::before { background: var(--blue-muted); border-color: var(--blue-muted); }
+  .tl-item.past::before { background: #4A5C7A; border-color: #4A5C7A; }
+  .tl-item.past { opacity: .72; }
+  .tl-item.urgent::before { background: var(--red); border-color: var(--red); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 4px rgba(245,158,11,.3); } 50% { box-shadow: 0 0 0 8px rgba(245,158,11,.08); } }
+
+  .tl-row { display: flex; align-items: flex-start; gap: 9px; }
+  .tl-emoji { font-size: 17px; line-height: 1.3; flex-shrink: 0; }
+  .tl-body { flex: 1; min-width: 0; }
+  .tl-top { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+  .tl-when {
+    font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 10px;
+    background: rgba(147,168,200,.18); color: var(--blue-muted); white-space: nowrap;
+  }
+  .tl-when.soon { background: rgba(245,158,11,.25); color: var(--amber-light); font-weight: 500; }
+  .tl-when.now { background: var(--amber); color: var(--navy); font-weight: 700; }
+  .tl-when.over { background: rgba(239,68,68,.18); color: #FCA5A5; }
+  .tl-when.done { background: rgba(16,185,129,.2); color: #6EE7B7; }
+  .tl-date { font-family: var(--mono); font-size: 9.5px; color: #5C708F; margin-top: 6px; }
+  .tl-tag { font-size: 9px; font-family: var(--mono); padding: 2px 6px; border-radius: 3px; margin-bottom: 5px; display: inline-block; letter-spacing: .04em; }
+  .tag-action { background: rgba(245,158,11,.2); color: var(--amber); }
+  .tag-exam { background: rgba(16,185,129,.2); color: var(--green); }
+  .tag-visit { background: rgba(147,168,200,.22); color: var(--blue-muted); }
+  .tag-done { background: rgba(107,127,163,.15); color: #93A8C8; }
+  .tag-now { background: var(--amber); color: var(--navy); font-weight: 700; }
+  .tl-title { font-size: 13px; font-weight: 700; color: white; margin-bottom: 3px; line-height: 1.4; }
+  .tl-item.done .tl-title { color: var(--blue-muted); text-decoration: line-through; opacity: .65; }
+  .tl-desc { font-size: 11px; color: var(--blue-muted); line-height: 1.5; }
+  .tl-check { position: absolute; top: 11px; right: 11px; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.22); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; font-size: 12px; color: white; flex-shrink: 0; }
+  .tl-check:hover { border-color: var(--green); background: rgba(16,185,129,.15); }
+  .tl-item.done .tl-check { background: var(--green); border-color: var(--green); }
+
+  .right-pane { padding: 22px 26px 50px; overflow-y: auto; }
+
+  .intro-card { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: white; border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; display: flex; gap: 18px; align-items: flex-start; }
+  .intro-icon { font-size: 34px; flex-shrink: 0; }
+  .intro-text h2 { font-size: 16px; margin-bottom: 6px; }
+  .intro-text p { font-size: 12.5px; color: var(--blue-muted); line-height: 1.65; }
+  .intro-steps { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .intro-step { font-size: 11px; background: rgba(255,255,255,.1); padding: 5px 11px; border-radius: 20px; display: flex; align-items: center; gap: 5px; color: white; }
+  .intro-step b { color: var(--amber-light); }
+
+  .section-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .section-title .ic { font-size: 19px; }
+  .section-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+  .school-search-wrap {
+    position: relative; display: flex; align-items: center;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 0 12px; margin-bottom: 10px;
+    box-shadow: 0 1px 6px rgba(22,36,63,.05);
+    transition: border-color .15s;
+  }
+  .school-search-wrap:focus-within { border-color: var(--amber); }
+  .school-search-icon { font-size: 16px; flex-shrink: 0; margin-right: 8px; }
+  .school-search-input {
+    flex: 1; border: none; outline: none; font-size: 14px; padding: 12px 0;
+    font-family: inherit; color: var(--text); background: transparent;
+  }
+  .school-search-clear {
+    background: var(--border); border: none; border-radius: 50%; width: 20px; height: 20px;
+    font-size: 11px; cursor: pointer; color: var(--text-muted); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .name-result-grid { display: grid; gap: 8px; margin-bottom: 16px; }
+  .name-result-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; cursor: pointer; transition: all .18s;
+    display: flex; align-items: center; gap: 12px; position: relative; overflow: hidden;
+  }
+  .name-result-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--amber); }
+  .name-result-card:hover { border-color: var(--amber); box-shadow: 0 3px 14px rgba(22,36,63,.1); }
+  .nr-emoji { font-size: 22px; flex-shrink: 0; }
+  .nr-body { flex: 1; min-width: 0; }
+  .nr-name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .nr-name mark { background: rgba(245,158,11,.3); color: var(--navy); border-radius: 2px; padding: 0 1px; }
+  .nr-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+  .nr-hensachi { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--navy); margin-left: auto; white-space: nowrap; }
+  .name-search-empty { text-align: center; padding: 20px; color: var(--text-muted); font-size: 13px; }
+
+  .mode-toggle { display: flex; gap: 0; background: var(--card); border: 1.5px solid var(--border); border-radius: 9px; padding: 4px; margin-bottom: 16px; }
+  .mode-opt { flex: 1; text-align: center; padding: 9px; font-size: 13px; border-radius: 6px; cursor: pointer; transition: all .2s; color: var(--text-muted); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .mode-opt.active { background: var(--navy); color: white; }
+  .mode-opt small { font-size: 10px; font-weight: 400; opacity: .8; }
+
+  .condition-card { background: var(--card); border-radius: 14px; padding: 20px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 1px 8px rgba(22,36,63,.05); }
+  .condition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-group.full { grid-column: 1 / -1; }
+  label { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: .04em; display: flex; align-items: center; gap: 6px; }
+  input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+  select, input[type="text"] { border: 1.5px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 13px; font-family: inherit; color: var(--text); background: white; transition: border-color .15s; width: 100%; }
+  select:focus, input:focus { outline: none; border-color: var(--amber); }
+  .range-display { display: flex; justify-content: space-between; align-items: baseline; }
+  .range-val { font-family: var(--mono); font-size: 19px; font-weight: 500; color: var(--navy); }
+  .range-unit { font-size: 11px; color: var(--text-muted); }
+
+  .search-btn { width: 100%; background: var(--amber); color: var(--navy); border: none; border-radius: 9px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 16px; font-family: inherit; transition: all .2s; letter-spacing: .03em; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .search-btn:hover { background: var(--amber-light); transform: translateY(-1px); box-shadow: 0 5px 16px rgba(245,158,11,.32); }
+
+  .results-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .results-count { font-family: var(--mono); font-size: 26px; font-weight: 500; color: var(--navy); }
+  .results-label { font-size: 12px; color: var(--text-muted); }
+  .mode-pill { margin-left: auto; font-size: 11px; padding: 4px 12px; border-radius: 20px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .mode-pill.tan { background: rgba(16,185,129,.12); color: var(--green-deep); border: 1px solid rgba(16,185,129,.3); }
+  .mode-pill.hei { background: rgba(245,158,11,.12); color: #B45309; border: 1px solid rgba(245,158,11,.3); }
+
+  .school-grid { display: grid; gap: 12px; }
+  .school-card { background: var(--card); border-radius: 13px; padding: 16px 18px; border: 1.5px solid var(--border); cursor: pointer; transition: all .2s; position: relative; overflow: hidden; }
+  .school-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+  .school-card.match-high::before { background: var(--green); }
+  .school-card.match-mid::before { background: var(--amber); }
+  .school-card.match-low::before { background: var(--blue-muted); }
+  .school-card:hover { border-color: var(--amber); box-shadow: 0 5px 20px rgba(22,36,63,.1); transform: translateY(-2px); }
+
+  .school-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .school-name { font-size: 15px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 7px; }
+  .rank-num { font-family: var(--mono); font-size: 11px; background: var(--navy); color: white; width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .school-area { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+  .match-badge { font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 5px 11px; border-radius: 20px; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+  .match-high { background: rgba(16,185,129,.12); color: var(--green-deep); border: 1px solid rgba(16,185,129,.28); }
+  .match-mid { background: rgba(245,158,11,.12); color: #B45309; border: 1px solid rgba(245,158,11,.28); }
+  .match-low { background: rgba(147,168,200,.14); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .school-stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .stat-item { display: flex; flex-direction: column; gap: 3px; }
+  .stat-label { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 3px; }
+  .stat-val { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--navy); }
+  .stat-val small { font-size: 10px; }
+  .stat-val.ok { color: var(--green-deep); }
+  .stat-val.warn { color: #B45309; }
+  .stat-val.ng { color: var(--red); }
+
+  .school-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .school-tag { font-size: 10px; padding: 3px 9px; border-radius: 5px; background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); display: flex; align-items: center; gap: 3px; }
+  .confirm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 11px; border-top: 1px solid var(--border); }
+  .kakuyaku-status { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 11px; flex: 1; }
+  .kakuyaku-status.ok { color: var(--green-deep); }
+  .kakuyaku-status.warn { color: #B45309; }
+  .kakuyaku-status.ng { color: var(--red); }
+  .next-action-btn { font-size: 11px; padding: 6px 11px; border-radius: 6px; border: 1.5px solid var(--amber); background: none; color: #B45309; cursor: pointer; font-family: inherit; transition: all .15s; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .next-action-btn:hover { background: var(--amber); color: var(--navy); }
+
+  .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+  .empty-icon { font-size: 44px; margin-bottom: 14px; }
+  .empty-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .empty-desc { font-size: 13px; line-height: 1.6; }
+
+  .disclaimer { margin-top: 18px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 13px 16px; font-size: 11.5px; color: #92400E; line-height: 1.6; display: flex; gap: 10px; align-items: flex-start; }
+  .disclaimer .ic { font-size: 16px; flex-shrink: 0; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: 18px; padding: 26px 28px; max-width: 520px; width: 100%; max-height: 84vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.35); position: relative; }
+  .modal-title { font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; padding-right: 30px; }
+  .modal-close { position: absolute; top: 22px; right: 26px; background: var(--bg); border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; cursor: pointer; color: var(--text-muted); transition: all .15s; }
+  .modal-close:hover { background: var(--border); }
+  .modal-section { margin-bottom: 16px; }
+  .modal-section h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+  .modal-section p { font-size: 13px; line-height: 1.7; color: var(--text); }
+  .modal-timeline { list-style: none; }
+  .modal-timeline li { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .modal-timeline li:last-child { border-bottom: none; }
+  .modal-timeline .step-label { display: flex; align-items: center; gap: 8px; }
+  .modal-timeline .step-time { font-family: var(--mono); font-size: 11px; color: var(--amber); white-space: nowrap; }
+
+  .howto-step { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+  .howto-num { width: 30px; height: 30px; border-radius: 9px; background: var(--amber); color: var(--navy); font-family: var(--mono); font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+  .howto-step h5 { font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+  .howto-step p { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  .modal-note { background: var(--bg); border-radius: 10px; padding: 13px 15px; font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-top: 8px; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .timeline-pane { position: static; max-height: none; }
+    .condition-grid { grid-template-columns: 1fr; }
+    .school-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(147,168,200,.35); border-radius: 3px; }
+  *:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🎓</span>
+    埼玉私立高校 受験ナビ
+    <span class="logo-badge">埼玉 / 確約対応</span>
+  </div>
+  <div class="header-right">
+    <span class="header-meta" id="todayDisplay"></span>
+    <button class="help-btn" onclick="openHowTo()">❓ 使い方</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT -->
+  <div class="timeline-pane">
+    <div class="pane-head">
+      <div class="pane-title"><span class="ic">🗓️</span>受験スケジュール</div>
+      <button class="reset-btn" onclick="resetAll()">↺ 全リセット</button>
+    </div>
+
+    <div class="grade-selector">
+      <span class="grade-label">👦 お子さんの学年</span>
+      <div class="grade-btns">
+        <button class="grade-btn" data-grade="chu1" onclick="setGrade('chu1')">中1</button>
+        <button class="grade-btn" data-grade="chu2" onclick="setGrade('chu2')">中2</button>
+        <button class="grade-btn" data-grade="chu3" onclick="setGrade('chu3')">中3</button>
+      </div>
+    </div>
+
+    <div class="countdown-panel" id="countdownPanel"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 0 完了</div>
+    </div>
+
+    <div class="today-banner">
+      <div class="tb-label">⏭️ 次にやること</div>
+      <strong id="nextTaskTitle">次のアクション</strong>
+      <span class="desc" id="nextTaskDesc">読み込み中...</span>
+    </div>
+
+    <div class="phase-tabs">
+      <button class="phase-tab active" onclick="filterPhase('all',this)">📋 すべて</button>
+      <button class="phase-tab" onclick="filterPhase('action',this)">⭐ アクション</button>
+      <button class="phase-tab" onclick="filterPhase('exam',this)">✏️ テスト</button>
+      <button class="phase-tab" onclick="filterPhase('visit',this)">🏫 説明会</button>
+    </div>
+
+    <div class="timeline" id="timelineContainer"></div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-pane">
+
+    <div class="intro-card">
+      <span class="intro-icon">🧭</span>
+      <div class="intro-text">
+        <h2>このサイトについて</h2>
+        <p>埼玉県の私立高校「確約」取りは、情報がバラバラで親の負担が大きいもの。このツールは①受験全体の流れを<b style="color:#FCD34D">時間軸で見える化</b>し、②お子さんの成績から<b style="color:#FCD34D">確約が狙える高校を絞り込む</b>ことで、「今、次に何をすればいいか」を一目でわかるようにします。</p>
+        <div class="intro-steps">
+          <span class="intro-step">①<b>左</b>でスケジュール確認</span>
+          <span class="intro-step">②<b>右</b>で条件入力</span>
+          <span class="intro-step">③推奨校から<b>個別相談</b>へ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="ic">🔍</span>条件を入力 → 推奨高校</div>
+    <div class="section-sub">お子さんの状況を入力すると、確約が狙える学校を実際の基準データで判定します</div>
+
+    <!-- 学校名検索 -->
+    <div class="school-search-wrap">
+      <span class="school-search-icon">🔎</span>
+      <input type="text" id="schoolNameInput" class="school-search-input"
+        placeholder="学校名で探す（例：開智、星野、細田…）"
+        oninput="onSchoolNameSearch(this.value)">
+      <button class="school-search-clear" id="searchClearBtn" onclick="clearSchoolSearch()" style="display:none">✕</button>
+    </div>
+    <div id="nameSearchResults"></div>
+
+    <div class="mode-toggle">
+      <div class="mode-opt active" id="modeTan" onclick="setMode('tan')">🎯 単願 <small>（第一志望・必ず入学）</small></div>
+      <div class="mode-opt" id="modeHei" onclick="setMode('hei')">🪂 併願 <small>（公立が本命・滑り止め）</small></div>
+    </div>
+
+    <div class="condition-card">
+      <div class="condition-grid">
+
+        <div class="field-group">
+          <label>📊 北辰テスト偏差値</label>
+          <div class="range-display"><span class="range-val" id="hensachiVal">55</span><span class="range-unit">偏差値（7月以降2回平均）</span></div>
+          <input type="range" min="35" max="75" value="55" id="hensachiRange" oninput="onInput('hensachiVal',this.value)">
+        </div>
+
+        <div class="field-group">
+          <label>📝 内申点（9教科合計）</label>
+          <div class="range-display"><span class="range-val" id="naishinVal">30</span><span class="range-unit">/ 45</span></div>
+          <input type="range" min="9" max="45" value="30" id="naishinRange" oninput="onInput('naishinVal',this.value)">
+        </div>
+
+        <div class="field-group">
+          <label>🚃 通学時間（上限）</label>
+          <div class="range-display"><span class="range-val" id="tsugakuVal">60</span><span class="range-unit">分以内</span></div>
+          <input type="range" min="15" max="120" step="15" value="60" id="tsugakuRange" oninput="onInput('tsugakuVal',this.value)">
+        </div>
+
+        <div class="field-group">
+          <label>💰 学費予算（年間）</label>
+          <div class="range-display"><span class="range-val" id="gakuhiVal">100</span><span class="range-unit">万円以内</span></div>
+          <input type="range" min="50" max="200" step="10" value="100" id="gakuhiRange" oninput="onInput('gakuhiVal',this.value)">
+        </div>
+
+        <div class="field-group">
+          <label>📍 最寄り沿線・エリア</label>
+          <select id="areaSelect" onchange="debounceSearch()">
+            <option value="">指定なし</option>
+            <option value="大宮・浦和">大宮・浦和エリア</option>
+            <option value="川越">川越エリア</option>
+            <option value="越谷・草加">越谷・草加エリア</option>
+            <option value="春日部">春日部エリア</option>
+            <option value="川口・蕨">川口・蕨エリア</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>🎓 志望タイプ</label>
+          <select id="typeSelect" onchange="debounceSearch()">
+            <option value="">指定なし</option>
+            <option value="進学">進学重視</option>
+            <option value="総合">総合（文武両道）</option>
+            <option value="特進">特進クラス狙い</option>
+            <option value="共学">共学のみ</option>
+            <option value="別学">別学OK</option>
+          </select>
+        </div>
+
+        <div class="field-group full">
+          <label>💬 重視ポイント（任意・メモ用）</label>
+          <input type="text" id="noteInput" placeholder="例：部活が盛ん、指定校推薦が多い、英検優遇 など">
+        </div>
+
+      </div>
+      <button class="search-btn" onclick="runSearch()">🔍 推奨高校を検索する</button>
+    </div>
+
+    <div id="resultsSection">
+      <div class="empty-state">
+        <div class="empty-icon">🏫</div>
+        <div class="empty-title">条件を入力して検索してください</div>
+        <div class="empty-desc">偏差値・内申・通学時間・予算をもとに<br>確約が狙える高校を絞り込みます</div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <span class="ic">⚠️</span>
+      <div>掲載の確約基準・偏差値は <b>2024〜2025年度入試の公開情報をもとにした目安</b>です。基準は毎年変わり、コース・加点（英検等）・欠席日数でも変動します。<b>必ず各校の学校説明会・個別相談会で最新の基準を直接ご確認ください。</b></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const today = new Date();
+
+// ───────── 学年・受験年度ロジック ─────────
+// gradYear = 中3の3月（卒業）を迎える年。中2のうちの子は2028年3月卒 → 公立入試2028年2月
+// 学年は localStorage に保存。初期値は「中2」
+let grade = localStorage.getItem('juken_grade') || 'chu2';
+
+// 各学年の子が「中3の年末に確約取り・翌2月に公立入試」を迎える基準年(=入試本番の年)を計算
+// 2026年6月時点：中1→入試2029年2月 / 中2→入試2028年2月 / 中3→入試2027年2月
+function getExamYear(){
+  // 2026年(今年度)に中3なら入試は2027年2月。学年が下がるほど+1年。
+  // 今年度の「4月時点の学年」を基準にざっくり計算
+  const baseExamYear = 2027; // 今年度中3の子の入試年
+  const offset = { chu3:0, chu2:1, chu1:2 }[grade];
+  return baseExamYear + offset; // 例: 中2 → 2028
+}
+
+// イベント定義：yearTag(どの学年の出来事か) + monthKey(基準=入試年からの相対) で日付生成
+// gy = 入試本番の年(2月)。中3の主要イベントは前年(gy-1)の4月〜12月、本番はgy年1〜3月。
+function buildTimeline(){
+  const gy = getExamYear();          // 入試(公立)の年。例 2028
+  const y3 = gy - 1;                 // 中3の4月〜12月の年。例 2027
+  const y2 = gy - 2;                 // 中2の年。例 2026
+  const y1 = gy - 3;                 // 中1の年。例 2025
+
+  // [id, 学年, 絵文字, 日付(YYYY-MM-DD), phase, type, title, desc, detail]
+  const defs = [
+    // ── 中1 ──
+    [101,'chu1','📚',`${y1}-08-01`,'action','action','中1：基礎学力を固める','英・数の積み残しを作らないことが最優先','中1の内申は中3で響く学校もある。まずは定期テスト対策で土台作り。'],
+    [102,'chu1','📰',`${y1}-10-01`,'visit','visit','中1：合同進学フェアを覗いてみる','親だけでも情報収集を始めるとラク','秋の合同説明会・進学フェアは学年不問で参加可。雰囲気を知るだけでも価値あり。'],
+    [103,'chu1','✏️',`${y1}-11-30`,'exam','exam','中1：北辰テスト（年1回）を受けてみる','まずは「埼玉の模試」に慣れる','中1の北辰は年1回。結果より「受ける経験」と現在地把握が目的。'],
+
+    // ── 中2 ──
+    [201,'chu2','📚',`${y2}-07-01`,'action','action','中2：内申を意識し始める','中2の成績から確約に効く学校も','中2の通知表を見る私立もある。提出物・授業態度から地道に積み上げを。'],
+    [202,'chu2','📰',`${y2}-08-20`,'visit','visit','中2：夏の進学フェア・文化祭見学','気になる高校の文化祭は親子で行ける','文化祭は学校の素の雰囲気がわかる絶好の機会。中2でも歓迎されることが多い。'],
+    [203,'chu2','✏️',`${y2}-10-15`,'exam','exam','中2：北辰テスト（年2回）を受ける','偏差値の出方に慣れておく','中2の北辰は年2回程度。志望校の必要偏差値との距離を早めに把握。'],
+    [204,'chu2','🗂️',`${y2}-12-10`,'action','action','中2：志望校の候補を3〜5校リスト化','確約基準を調べて目標偏差値を決める','このツールの「推奨高校」検索で候補を絞り、必要な偏差値・内申を逆算しておく。'],
+
+    // ── 中3 ──
+    [1,'chu3','✏️',`${y3}-04-12`,'exam','exam','北辰テスト 第1回（中3）','現状把握用。成績票は必ず保管','中3最初の北辰。確約対象外だが現在地把握として重要。志望校候補を再確認。'],
+    [2,'chu3','✏️',`${y3}-06-07`,'exam','exam','北辰テスト 第2回','7月以降に向けた準備回。記録を残す','多くの高校はこの回まで確約対象外。淑徳与野など一部は6月から見る学校も。'],
+    [3,'chu3','🎯',`${y3}-07-05`,'exam','exam','北辰テスト 第3回（確約対象スタート）','ここからの成績が確約基準の対象に','7月以降の北辰が確約判定に使われる。多くの学校が「7月以降2回の平均」を基準に。'],
+    [4,'chu3','🏫',`${y3}-07-21`,'visit','visit','私立高校 学校説明会シーズン開始','気になる学校は夏から参加。予約は早めに','7〜11月に各校が複数回実施。人気校は予約開始即埋まることも。'],
+    [5,'chu3','🗣️',`${y3}-08-23`,'visit','visit','個別相談会スタート','通知表＋北辰成績票を持参して相談','各校の個別相談で成績を見せ確約の見込みを確認。「大丈夫です」が確約のサイン。'],
+    [6,'chu3','✏️',`${y3}-09-06`,'exam','exam','北辰テスト 第4回','確約取りの主力回。結果を相談に活用','9月以降は確約取りの本番期。テスト後すぐ個別相談に持参できる。'],
+    [7,'chu3','🎯',`${y3}-10-04`,'action','action','確約取り本番（10〜11月）','通知表＋北辰を持参し2〜3校の確約を確保','2〜3校の確約取得が推奨。基準に少し足りなければ再挑戦も可能。'],
+    [8,'chu3','✏️',`${y3}-10-18`,'exam','exam','北辰テスト 第5回','確約判定で最もよく使われる回','多くの学校が「7月・9月・10月のうち2回」で判定。この回が重要。'],
+    [9,'chu3','✏️',`${y3}-11-08`,'exam','exam','北辰テスト 第6回','未確約の学校への追い込みチャンス','11月の結果でも確約対応する学校あり。年内に確約は取りきるのが安全。'],
+    [10,'chu3','✅',`${y3}-12-06`,'action','action','確約状況の最終確認','未確約校は至急対応。願書取り寄せも','12月中に確約校を確定。願書の取り寄せ・出願日程の確認をこの時期に。'],
+    [11,'chu3','📄',`${gy}-01-22`,'action','action','私立高校 出願・入学金振込','願書提出と入学金の振込期限を確認','確約を得た学校に正式出願。書類・保護者印・写真・振込期限を漏れなく。'],
+    [12,'chu3','🎯',`${gy}-01-26`,'exam','exam','私立高校 入試本番（単願）','確約済みなら当日欠席しない限り合格','単願入試。確約取得後は形式的な試験になることが多いが態度も見られる。'],
+    [13,'chu3','🪂',`${gy}-02-10`,'exam','exam','私立高校 入試本番（併願）','公立の滑り止め。確約あれば安心して臨める','併願入試。この合格で余裕を得て公立本命に向け勉強を継続。'],
+    [14,'chu3','📝',`${gy}-02-25`,'exam','exam','公立高校 学力検査（埼玉）','埼玉県公立入試本番。5教科','私立の確約があると精神的余裕を持って臨める。'],
+    [15,'chu3','🌸',`${gy}-03-04`,'action','action','公立高校 合格発表','合格なら私立の手続きキャンセル要確認','合格の場合、私立の入学手続きをキャンセルするか・延納可能かを確認。'],
+  ];
+
+  return defs.map(d=>({
+    id:d[0], gradeTag:d[1], emoji:d[2], date:d[3], phase:d[4], type:d[5],
+    title:d[6], desc:d[7], detail:d[8]
+  }));
+}
+
+let TIMELINE_DATA = buildTimeline();
+
+// 実データベース。hensachiTan/Hei=北辰目安(単/併)、naishinTan/Hei=9科内申目安(0=内申不問)
+const SCHOOL_DATA = [
+  // ── 偏差値70台 ──
+  { id:1,  name:'栄東高校',        emoji:'🏅', area:'大宮・浦和', line:'JR宇都宮線 東大宮',
+    hensachiTan:69, hensachiHei:70, naishinTan:38, naishinHei:38, tsugaku:45, gakuhi:95,
+    type:['進学','共学','特進'], tags:['🎓東大合格多数','📚難関大実績'],
+    note:'αクラスは北辰70以上を2回（東医は72）。駿台模試も利用可。内申より模試重視。' },
+  { id:13, name:'開智高校',        emoji:'🧠', area:'大宮・浦和', line:'東武アーバンパークライン 東岩槻',
+    hensachiTan:69, hensachiHei:70, naishinTan:0,  naishinHei:0,  tsugaku:55, gakuhi:90,
+    type:['進学','共学','特進'], tags:['🎓難関大実績','🔬探究型教育'],
+    note:'Tコース北辰72、S1コース70、Dコース68（いずれも2回平均）。内申不問、模試重視。' },
+  { id:14, name:'西武学園文理高校', emoji:'🔬', area:'所沢', line:'西武新宿線 笠幡',
+    hensachiTan:64, hensachiHei:66, naishinTan:0,  naishinHei:0,  tsugaku:60, gakuhi:95,
+    type:['進学','共学','特進'], tags:['🔬理数教育','🎓難関大実績'],
+    note:'ACクラス北辰72・文理クラス66前後。理数科は最難関。女子人気高い。' },
+  { id:15, name:'淑徳与野高校',    emoji:'🌸', area:'大宮・浦和', line:'JR埼京線 与野本町',
+    hensachiTan:68, hensachiHei:69, naishinTan:38, naishinHei:40, tsugaku:40, gakuhi:92,
+    type:['進学','別学'], tags:['👧女子校','🎓難関大進学'],
+    note:'T類北辰71、SA類69（2回平均）。女子校。6月の北辰から対象にした実績あり。' },
+  // ── 偏差値60台 ──
+  { id:16, name:'城北埼玉高校',    emoji:'⚔️', area:'大宮・浦和', line:'東武東上線 上福岡',
+    hensachiTan:63, hensachiHei:64, naishinTan:0,  naishinHei:0,  tsugaku:45, gakuhi:90,
+    type:['進学','別学'], tags:['👔男子校','🎓進学実績'],
+    note:'北辰64前後（2回平均）。内申基準なし。男子校。東武東上線沿線で通いやすい。' },
+  { id:3,  name:'川越東高校',      emoji:'♂️', area:'川越', line:'東武東上線 川越',
+    hensachiTan:65, hensachiHei:66, naishinTan:0,  naishinHei:0,  tsugaku:60, gakuhi:92,
+    type:['進学','別学'], tags:['👔男子校','🎓難関大進学'],
+    note:'理数科は北辰70・普通科66が目安。内申基準は設けず模試の2回平均で判定。' },
+  { id:17, name:'昌平高校',        emoji:'📐', area:'越谷・草加', line:'東武伊勢崎線 和戸',
+    hensachiTan:63, hensachiHei:65, naishinTan:32, naishinHei:34, tsugaku:55, gakuhi:88,
+    type:['進学','共学','特進'], tags:['📈急成長校','🎓大学実績向上'],
+    note:'T特選65・S選抜62前後。近年進学実績が急上昇し人気急増。コース別確約。' },
+  { id:18, name:'狭山ヶ丘高校',    emoji:'🌿', area:'所沢', line:'西武池袋線 武蔵藤沢',
+    hensachiTan:62, hensachiHei:64, naishinTan:30, naishinHei:32, tsugaku:60, gakuhi:87,
+    type:['進学','共学','特進'], tags:['🏅特待制度','📚指定校推薦多数'],
+    note:'Ⅰ類難関国立66・Ⅱ類進学60前後。特待生制度が充実。指定校推薦枠が多い。' },
+  { id:2,  name:'大宮開成高校',    emoji:'🌟', area:'大宮・浦和', line:'JR大宮 バス',
+    hensachiTan:61, hensachiHei:63, naishinTan:34, naishinHei:36, tsugaku:40, gakuhi:90,
+    type:['進学','共学','特進'], tags:['🗣️英語教育','📈基準引上げ傾向'],
+    note:'近年基準を引き上げ。特進選抜は北辰63前後。コースで基準が分かれる。' },
+  { id:19, name:'星野高校',        emoji:'⭐', area:'川越', line:'東武東上線 鶴ヶ島',
+    hensachiTan:61, hensachiHei:63, naishinTan:32, naishinHei:34, tsugaku:55, gakuhi:87,
+    type:['進学','共学','別学'], tags:['👧女子部あり','📚指定校推薦'],
+    note:'共学部S類63・α類61前後。女子部（別学）は基準がやや異なる。指定校推薦多い。' },
+  { id:20, name:'細田学園高校',    emoji:'🌺', area:'大宮・浦和', line:'東武東上線 ふじみ野',
+    hensachiTan:59, hensachiHei:61, naishinTan:30, naishinHei:32, tsugaku:45, gakuhi:86,
+    type:['進学','共学','特進'], tags:['📈志願者急増','🌍国際教育'],
+    note:'特進H類61・特進類57前後。国際系コースが充実。近年志願者が大幅増加。' },
+  { id:21, name:'山村学園高校',    emoji:'🏔️', area:'川越', line:'東武東上線 川越',
+    hensachiTan:58, hensachiHei:60, naishinTan:28, naishinHei:30, tsugaku:55, gakuhi:84,
+    type:['進学','共学'], tags:['🌍国際交流','📋コース多様'],
+    note:'特進SA類60・特進A類57前後。山村国際高校と系列。コース選択肢が多い。' },
+  { id:22, name:'本庄東高校',      emoji:'🏯', area:'熊谷', line:'JR高崎線 本庄',
+    hensachiTan:55, hensachiHei:57, naishinTan:28, naishinHei:30, tsugaku:75, gakuhi:83,
+    type:['進学','共学','特進'], tags:['🏅特待制度','📚進学実績'],
+    note:'特進選抜57・特進53前後。北部エリアの進学校。特待生制度あり。通学距離注意。' },
+  // ── 偏差値50台 ──
+  { id:7,  name:'武南高校',        emoji:'⚽', area:'川口・蕨', line:'埼玉高速鉄道 戸塚安行',
+    hensachiTan:58, hensachiHei:60, naishinTan:0,  naishinHei:0,  tsugaku:50, gakuhi:82,
+    type:['進学','共学'], tags:['🔥部活実績','📈コース3段階'],
+    note:'進学コース併願は北辰3科60または5科内申21。選抜64・特進68。英検準2で偏差値1緩和。' },
+  { id:23, name:'獨協埼玉高校',    emoji:'🦁', area:'越谷・草加', line:'東武スカイツリーライン 松原団地',
+    hensachiTan:56, hensachiHei:58, naishinTan:28, naishinHei:30, tsugaku:50, gakuhi:88,
+    type:['進学','共学'], tags:['🎓大学附属','🗣️英語教育'],
+    note:'獨協大学と同一敷地。進学コース58前後。内申＋北辰で確約。英語教育が充実。' },
+  { id:24, name:'東京農大三高校',  emoji:'🌱', area:'越谷・草加', line:'東武スカイツリーライン 北越谷',
+    hensachiTan:57, hensachiHei:59, naishinTan:28, naishinHei:30, tsugaku:50, gakuhi:85,
+    type:['進学','共学','特進'], tags:['🌿農学系大学附属','🔬理系強い'],
+    note:'Sセレクト59・特進55前後。農大附属だが進学実績が高い。理系志望に人気。' },
+  { id:4,  name:'城西川越高校',    emoji:'♂️', area:'川越', line:'JR川越線 的場',
+    hensachiTan:53, hensachiHei:55, naishinTan:26, naishinHei:28, tsugaku:55, gakuhi:85,
+    type:['進学','別学'], tags:['👔男子校','🏅特待制度'],
+    note:'内申＋北辰で確約。特別選抜コースは基準高め。英検等で加点あり。' },
+  { id:25, name:'栄北高校',        emoji:'⬆️', area:'大宮・浦和', line:'埼玉新都市交通 丸山',
+    hensachiTan:51, hensachiHei:53, naishinTan:24, naishinHei:26, tsugaku:50, gakuhi:79,
+    type:['進学','共学'], tags:['📋コース選択','🚉アクセス良'],
+    note:'3類型から再編。最上位類型は北辰53前後。比較的取りやすい確約基準。' },
+  { id:5,  name:'春日部共栄高校',  emoji:'⚾', area:'春日部', line:'東武スカイツリーライン 春日部',
+    hensachiTan:51, hensachiHei:53, naishinTan:25, naishinHei:27, tsugaku:60, gakuhi:84,
+    type:['進学','共学'], tags:['🔥部活強豪','🏃スポーツ推薦'],
+    note:'コース別に確約。E系統は北辰53前後。部活実績で優遇される場合あり。' },
+  { id:26, name:'浦和麗明高校',    emoji:'💎', area:'大宮・浦和', line:'JR京浜東北線 南浦和',
+    hensachiTan:51, hensachiHei:53, naishinTan:24, naishinHei:26, tsugaku:40, gakuhi:80,
+    type:['進学','別学'], tags:['👧女子校','📈近年人気上昇'],
+    note:'女子校。近年基準を上げたにもかかわらず志願者増。北辰53前後。南浦和駅近。' },
+  { id:6,  name:'埼玉栄高校',      emoji:'🏆', area:'大宮・浦和', line:'JR川越線 西大宮',
+    hensachiTan:50, hensachiHei:52, naishinTan:24, naishinHei:26, tsugaku:40, gakuhi:85,
+    type:['総合','共学','別学','特進'], tags:['🥇運動部強豪','📋コース多数'],
+    note:'αコース62〜進学コース48まで幅広い。コース別確約。3・5・9科すべての基準を満たす方式。' },
+  // ── 偏差値40台 ──
+  { id:9,  name:'叡明高校',        emoji:'💻', area:'越谷・草加', line:'東武スカイツリーライン 新越谷',
+    hensachiTan:49, hensachiHei:51, naishinTan:23, naishinHei:25, tsugaku:50, gakuhi:81,
+    type:['進学','共学'], tags:['📱ICT教育','🆕新設校'],
+    note:'特進・進学を統合し基準を底上げ。コース別確約。北辰51前後が目安。' },
+  { id:11, name:'西武台高校',      emoji:'📗', area:'川越', line:'東武東上線 鶴ヶ島 バス',
+    hensachiTan:47, hensachiHei:49, naishinTan:22, naishinHei:24, tsugaku:55, gakuhi:79,
+    type:['総合','共学'], tags:['🌏国際教育','📋コース選択'],
+    note:'特進S・特進・進学のコース別確約。基準は比較的取りやすい部類。' },
+  { id:8,  name:'浦和学院高校',    emoji:'🎨', area:'大宮・浦和', line:'JR東北本線 東大宮 バス',
+    hensachiTan:48, hensachiHei:50, naishinTan:29, naishinHei:30, tsugaku:50, gakuhi:80,
+    type:['総合','共学'], tags:['📋コース多様','🥎スポーツ実績'],
+    note:'単願偏差値48/併願50・9科内申30が目安。コース選択が重要。自己PR加点あり。' },
+  { id:12, name:'浦和実業学園高校',emoji:'💼', area:'大宮・浦和', line:'JR京浜東北線 南浦和',
+    hensachiTan:48, hensachiHei:50, naishinTan:23, naishinHei:25, tsugaku:45, gakuhi:80,
+    type:['総合','共学','特進'], tags:['🏢商業系あり','🚉駅近'],
+    note:'特進選抜・特進・進学のコース制。南浦和駅近でアクセス良好。併願人気校。' },
+  { id:27, name:'国際学院高校',    emoji:'🌍', area:'大宮・浦和', line:'JR高崎線 北上尾 バス',
+    hensachiTan:46, hensachiHei:48, naishinTan:21, naishinHei:23, tsugaku:55, gakuhi:77,
+    type:['総合','共学'], tags:['🌍国際系コース','📋多様なコース'],
+    note:'グローバル系〜スポーツ系まで多彩なコース。確約基準は緩め。幅広い生徒が集まる。' },
+  { id:10, name:'花咲徳栄高校',    emoji:'🌾', area:'春日部', line:'東武伊勢崎線 花崎',
+    hensachiTan:44, hensachiHei:46, naishinTan:19, naishinHei:21, tsugaku:65, gakuhi:78,
+    type:['総合','共学'], tags:['🍳食農系コース','⚾部活'],
+    note:'幅広い偏差値帯に対応。アルファコースは進学校レベル。基準緩和で志願者増。' },
+  { id:28, name:'秀明英光高校',    emoji:'💡', area:'大宮・浦和', line:'JR川越線 指扇',
+    hensachiTan:43, hensachiHei:45, naishinTan:18, naishinHei:20, tsugaku:50, gakuhi:76,
+    type:['総合','共学'], tags:['📋コース多数','🌍国際系'],
+    note:'特進〜文理〜国際と幅広い。確約基準は低めで取りやすい。指扇駅から徒歩圏内。' },
+  { id:29, name:'山村国際高校',    emoji:'🌏', area:'川越', line:'東武東上線 川越',
+    hensachiTan:47, hensachiHei:49, naishinTan:21, naishinHei:23, tsugaku:55, gakuhi:80,
+    type:['総合','共学'], tags:['🌍国際色強い','✈️留学制度'],
+    note:'山村学園グループ。国際系コースが充実。留学プログラムあり。併願校として人気。' },
+  { id:30, name:'聖望学園高校',    emoji:'✝️', area:'所沢', line:'西武池袋線 飯能',
+    hensachiTan:51, hensachiHei:53, naishinTan:25, naishinHei:27, tsugaku:65, gakuhi:82,
+    type:['進学','共学'], tags:['✝️キリスト教系','🌿落ち着いた環境'],
+    note:'S特進53前後。飯能エリアの進学校。落ち着いた環境を好む生徒に支持される。' },
+];
+
+let checkedItems = JSON.parse(localStorage.getItem('juken_checked_v2') || '[]');
+let activePhase = 'all';
+let mode = 'tan';
+
+function saveChecked(){ localStorage.setItem('juken_checked_v2', JSON.stringify(checkedItems)); }
+
+// 指定日まで今日から何日か（マイナス=過去）
+function daysUntil(dateStr){
+  const d = new Date(dateStr); d.setHours(0,0,0,0);
+  const t = new Date(today); t.setHours(0,0,0,0);
+  return Math.round((d - t)/86400000);
+}
+
+function getStatus(item){
+  // 完了は手動チェックのみ（過去日付でも自動完了にしない）
+  if (checkedItems.includes(item.id)) return 'done';
+  const d = new Date(item.date);
+  const diff = (d - today)/86400000;
+  if (diff < -1) return 'past';          // 過去だが未チェック
+  if (diff >= -1 && diff <= 1) return 'today';
+  if (diff > 1 && diff <= 7) return 'urgent';
+  return 'upcoming';
+}
+const tagClass = t => ({action:'tag-action',exam:'tag-exam',visit:'tag-visit'}[t]||'tag-action');
+const tagLabel = t => ({action:'アクション',exam:'テスト',visit:'説明会'}[t]||t);
+
+function renderCountdown(doneCount){
+  // ゴール = 確約取り本番（id:7, 10月上旬）
+  const goal = TIMELINE_DATA.find(x=>x.id===7);
+  const days = daysUntil(goal.date);
+
+  // ゴールまでに「やるべき」タスク（ゴール日以前 or 当日）の未完了数
+  const goalTime = new Date(goal.date).getTime();
+  const beforeGoal = TIMELINE_DATA.filter(it=> new Date(it.date).getTime() <= goalTime);
+  const remaining = beforeGoal.filter(it=> !checkedItems.includes(it.id) && getStatus(it)!=='done').length;
+  const total = TIMELINE_DATA.length;
+
+  const panel = document.getElementById('countdownPanel');
+
+  let bigNum, unit, sub;
+  if (days > 0){
+    bigNum = days; unit = '日';
+    sub = `<span class="cd-goal-name">🎯 ゴール：<b>確約取り本番（${goal.date.replace(/-/g,'/')}）</b>まで</span>`;
+  } else if (days === 0){
+    bigNum = '本日'; unit = '';
+    sub = `<span class="cd-goal-name">🎯 <b>確約取り本番、今日が目安日です</b></span>`;
+  } else {
+    bigNum = '完了期'; unit = '';
+    sub = `<span class="cd-goal-name cd-passed">✓ 確約取りシーズンは目安日を過ぎています。最終確認へ</span>`;
+  }
+
+  panel.innerHTML = `
+    <div class="cd-goal-label">⏳ 確約取りまでのカウントダウン</div>
+    <div class="cd-main">
+      <span class="cd-days">${bigNum}</span>
+      <span class="cd-days-unit">${unit}</span>
+    </div>
+    ${sub}
+    <div class="cd-stats">
+      <div class="cd-stat">
+        <div class="cd-stat-num amber">${remaining}</div>
+        <div class="cd-stat-label">本番までに<br>やるタスク</div>
+      </div>
+      <div class="cd-stat">
+        <div class="cd-stat-num green">${doneCount}</div>
+        <div class="cd-stat-label">完了済み</div>
+      </div>
+      <div class="cd-stat">
+        <div class="cd-stat-num">${total}</div>
+        <div class="cd-stat-label">全タスク</div>
+      </div>
+    </div>`;
+}
+
+function renderTimeline(){
+  const c = document.getElementById('timelineContainer');
+  c.innerHTML = '';
+  let nextTask=null, doneCount=0;
+  TIMELINE_DATA.forEach(item=>{
+    const st=getStatus(item);
+    if(st==='done') doneCount++;
+    if(st!=='done' && !nextTask) nextTask=item;
+  });
+  TIMELINE_DATA.forEach(item=>{
+    const st=getStatus(item);
+    if(activePhase!=='all' && item.phase!==activePhase) return;
+    const isDone=st==='done';
+    const tc=isDone?'tag-done':(st==='today'?'tag-now':(st==='past'?'tag-done':tagClass(item.type)));
+    const tl=isDone?'完了':(st==='today'?'今日':(st==='past'?'未チェック':tagLabel(item.type)));
+
+    // 残り日数バッジ
+    const days=daysUntil(item.date);
+    let when='';
+    if(isDone) when=`<span class="tl-when done">✓ 完了</span>`;
+    else if(days<0) when=`<span class="tl-when over">${Math.abs(days)}日前に予定</span>`;
+    else if(days===0) when=`<span class="tl-when now">今日が目安</span>`;
+    else if(days<=14) when=`<span class="tl-when soon">あと${days}日</span>`;
+    else when=`<span class="tl-when">あと${days}日</span>`;
+
+    const el=document.createElement('div');
+    el.className=`tl-item ${st}`;
+    el.innerHTML=`
+      <div class="tl-row">
+        <span class="tl-emoji">${item.emoji}</span>
+        <div class="tl-body">
+          <div class="tl-top"><span class="tl-tag ${tc}">${tl}</span>${when}</div>
+          <div class="tl-title">${item.title}</div>
+          <div class="tl-desc">${item.desc}</div>
+          <div class="tl-date">🗓️ ${item.date.replace(/-/g,'/')} 目安</div>
+        </div>
+      </div>
+      <button class="tl-check" title="${isDone?'未完了に戻す':'完了にする'}" onclick="toggleCheck(event,${item.id})">${isDone?'✓':''}</button>`;
+    el.addEventListener('click', e=>{ if(!e.target.classList.contains('tl-check')) openTaskModal(item); });
+    c.appendChild(el);
+  });
+  const total=TIMELINE_DATA.length;
+  document.getElementById('progressBar').style.width=(doneCount/total*100)+'%';
+  document.getElementById('progressLabel').textContent=`${doneCount} / ${total} 完了`;
+
+  renderCountdown(doneCount);
+  if(nextTask){
+    document.getElementById('nextTaskTitle').textContent=nextTask.emoji+' '+nextTask.title;
+    document.getElementById('nextTaskDesc').textContent=nextTask.desc;
+  } else {
+    document.getElementById('nextTaskTitle').textContent='🎉 全タスク完了！';
+    document.getElementById('nextTaskDesc').textContent='お疲れさまでした';
+  }
+}
+
+function toggleCheck(e,id){
+  e.stopPropagation();
+  const i=checkedItems.indexOf(id);
+  if(i>=0) checkedItems.splice(i,1); else checkedItems.push(id);
+  saveChecked();
+  renderTimeline();
+}
+
+function resetAll(){
+  if(confirm('すべてのチェック（完了状態）をリセットします。よろしいですか？')){
+    checkedItems=[];
+    saveChecked();
+    renderTimeline();
+  }
+}
+
+function filterPhase(p,el){
+  activePhase=p;
+  document.querySelectorAll('.phase-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderTimeline();
+}
+
+function setMode(m){
+  mode=m;
+  document.getElementById('modeTan').classList.toggle('active',m==='tan');
+  document.getElementById('modeHei').classList.toggle('active',m==='hei');
+  if(document.querySelector('.school-card')) runSearch();
+}
+
+let searchTimer=null;
+function onInput(id,val){ document.getElementById(id).textContent=val; debounceSearch(); }
+function debounceSearch(){ clearTimeout(searchTimer); searchTimer=setTimeout(runSearch,350); }
+
+function runSearch(){
+  const hensachi=+document.getElementById('hensachiRange').value;
+  const naishin=+document.getElementById('naishinRange').value;
+  const tsugaku=+document.getElementById('tsugakuRange').value;
+  const gakuhi=+document.getElementById('gakuhiRange').value;
+  const area=document.getElementById('areaSelect').value;
+  const type=document.getElementById('typeSelect').value;
+
+  let results=SCHOOL_DATA.map(s=>{
+    const reqH=mode==='tan'?s.hensachiTan:s.hensachiHei;
+    const reqN=mode==='tan'?s.naishinTan:s.naishinHei;
+    const usesNaishin=reqN>0;
+    let score=0;
+    const hDiff=hensachi-reqH;
+    if(hDiff>=0) score+=45;
+    else if(hDiff>=-3) score+=25;
+    else if(hDiff>=-8) score+=5;
+    else score-=20;
+    let nDiff=0;
+    if(usesNaishin){
+      nDiff=naishin-reqN;
+      if(nDiff>=0) score+=30; else score+=Math.max(-20,nDiff*3);
+    } else score+=15;
+    if(s.tsugaku<=tsugaku) score+=12; else score-=12;
+    if(s.gakuhi<=gakuhi) score+=8; else score-=12;
+    if(area && s.area===area) score+=20; else if(!area) score+=4;
+    if(type && s.type.includes(type)) score+=14; else if(!type) score+=4;
+    const hOK=hensachi>=reqH;
+    const nOK=usesNaishin && naishin>=reqN;
+    const hClose=hensachi>=reqH-3;
+    const nClose=usesNaishin && naishin>=reqN-3;
+    let kakuyaku;
+    if(hOK||nOK) kakuyaku='ok';
+    else if(hClose||nClose) kakuyaku='warn';
+    else kakuyaku='ng';
+    return {...s, score, reqH, reqN, usesNaishin, hDiff, nDiff, kakuyaku};
+  });
+  results.sort((a,b)=>b.score-a.score);
+  results=results.filter(r=>r.score>0).slice(0,10);
+  renderResults(results, hensachi, naishin);
+}
+
+function renderResults(schools, hensachi, naishin){
+  const c=document.getElementById('resultsSection');
+  if(!schools.length){
+    c.innerHTML=`<div class="empty-state"><div class="empty-icon">😔</div>
+      <div class="empty-title">条件に合う学校が見つかりません</div>
+      <div class="empty-desc">通学時間や予算を緩めて再検索してみてください</div></div>`;
+    return;
+  }
+  const modePill=mode==='tan'
+    ?`<span class="mode-pill tan">🎯 単願基準で判定中</span>`
+    :`<span class="mode-pill hei">🪂 併願基準で判定中</span>`;
+  let html=`<div class="results-header">
+    <span class="results-count">${schools.length}</span>
+    <span class="results-label">校がマッチ</span>${modePill}
+  </div><div class="school-grid">`;
+  schools.forEach((s,i)=>{
+    const mc=s.kakuyaku==='ok'?'match-high':(s.kakuyaku==='warn'?'match-mid':'match-low');
+    const ml=s.kakuyaku==='ok'?'✅ 確約ねらえる':(s.kakuyaku==='warn'?'⚠️ あと一歩':'❌ 基準まで遠い');
+    const hClass=s.hDiff>=0?'ok':(s.hDiff>=-3?'warn':'ng');
+    const nClass=!s.usesNaishin?'':(s.nDiff>=0?'ok':(s.nDiff>=-3?'warn':'ng'));
+    const ks=s.kakuyaku;
+    const ki=ks==='ok'?'✅':(ks==='warn'?'⚠️':'❌');
+    const naishinCell=s.usesNaishin
+      ?`<div class="stat-item"><span class="stat-label">📝 内申目安</span>
+          <span class="stat-val ${nClass}">${s.reqN}<small> (${s.nDiff>=0?'+':''}${s.nDiff})</small></span></div>`
+      :`<div class="stat-item"><span class="stat-label">📝 内申</span>
+          <span class="stat-val">不問</span></div>`;
+    html+=`
+    <div class="school-card ${mc}" onclick="openSchoolModal(${s.id})">
+      <div class="school-top">
+        <div>
+          <div class="school-name"><span class="rank-num">${i+1}</span>${s.emoji} ${s.name}</div>
+          <div class="school-area">📍 ${s.area}　🚃 ${s.line}</div>
+        </div>
+        <span class="match-badge ${mc}">${ml}</span>
+      </div>
+      <div class="school-stats">
+        <div class="stat-item"><span class="stat-label">📊 北辰目安</span>
+          <span class="stat-val ${hClass}">${s.reqH}<small> (${s.hDiff>=0?'+':''}${s.hDiff})</small></span></div>
+        ${naishinCell}
+        <div class="stat-item"><span class="stat-label">🚃 通学</span><span class="stat-val">${s.tsugaku}<small>分</small></span></div>
+        <div class="stat-item"><span class="stat-label">💰 学費</span><span class="stat-val">${s.gakuhi}<small>万</small></span></div>
+      </div>
+      <div class="school-tags">${s.tags.map(t=>`<span class="school-tag">${t}</span>`).join('')}</div>
+      <div class="confirm-bar">
+        <span class="kakuyaku-status ${ks}">${ki} ${s.note}</span>
+        <button class="next-action-btn" onclick="event.stopPropagation(); addToTimeline(${s.id})">🗓️ 相談予定に</button>
+      </div>
+    </div>`;
+  });
+  html+='</div>';
+  c.innerHTML=html;
+}
+
+function openTaskModal(item){
+  document.getElementById('modalTitle').innerHTML=`${item.emoji} ${item.title}`;
+  document.getElementById('modalBody').innerHTML=`
+    <div class="modal-section"><h4>🗓️ 時期</h4><p>${item.date.replace(/-/g,'/')}　（${item.month}）</p></div>
+    <div class="modal-section"><h4>📋 やること</h4><p>${item.desc}</p></div>
+    <div class="modal-section"><h4>💡 ポイント</h4><p>${item.detail}</p></div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openSchoolModal(id){
+  const s=SCHOOL_DATA.find(x=>x.id===id);
+  if(!s) return;
+  const reqH=mode==='tan'?s.hensachiTan:s.hensachiHei;
+  const reqN=mode==='tan'?s.naishinTan:s.naishinHei;
+  const modeWord=mode==='tan'?'単願':'併願';
+  document.getElementById('modalTitle').innerHTML=`${s.emoji} ${s.name}`;
+  document.getElementById('modalBody').innerHTML=`
+    <div class="modal-section"><h4>📍 アクセス</h4><p>${s.area}　/　🚃 ${s.line}<br>通学時間目安：${s.tsugaku}分以内</p></div>
+    <div class="modal-section"><h4>🎯 確約の目安（${modeWord}）</h4>
+      <p>北辰偏差値：<b>${reqH}</b> 以上（7月以降2回の平均）<br>
+      ${reqN>0?`内申点：<b>${reqN}</b> 以上（9教科合計）`:'内申基準：設けず（模試重視）'}</p>
+      <div class="modal-note">${s.note}</div>
+    </div>
+    <div class="modal-section"><h4>💰 学費</h4><p>年間 約${s.gakuhi}万円（目安）</p></div>
+    <div class="modal-section"><h4>🏷️ 特徴</h4><p>${s.tags.join('　/　')}</p></div>
+    <div class="modal-section"><h4>📋 確約取得までの流れ</h4>
+      <ul class="modal-timeline">
+        <li><span class="step-label">🏫 ① 学校説明会に参加</span><span class="step-time">7〜11月</span></li>
+        <li><span class="step-label">✏️ ② 北辰テスト受験（7月以降2回）</span><span class="step-time">7〜12月</span></li>
+        <li><span class="step-label">🗣️ ③ 個別相談会で成績を持参</span><span class="step-time">9〜11月</span></li>
+        <li><span class="step-label">✅ ④「大丈夫です」＝確約成立</span><span class="step-time">〜12月</span></li>
+        <li><span class="step-label">📄 ⑤ 出願・入学手続き</span><span class="step-time">1月</span></li>
+      </ul>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function openHowTo(){
+  document.getElementById('modalTitle').innerHTML=`🧭 このサイトの使い方`;
+  document.getElementById('modalBody').innerHTML=`
+    <div class="modal-section">
+      <p style="margin-bottom:18px;">埼玉の私立高校「確約」取りを、<b>時間軸の見える化</b>と<b>高校マッチング</b>の2つでサポートします。</p>
+    </div>
+    <div class="howto-step"><div class="howto-num">1</div><div>
+      <h5>🗓️ 左：受験スケジュールで流れを把握</h5>
+      <p>北辰テスト・説明会・確約取り・出願まで、いつ何をするかを時系列で表示。「次にやること」が常に上部に出ます。各項目をタップで詳細、右のチェックで完了管理（自動保存）。「全リセット」で初期化も可能。</p>
+    </div></div>
+    <div class="howto-step"><div class="howto-num">2</div><div>
+      <h5>🎯 単願 / 併願 を切り替え</h5>
+      <p>第一志望で必ず入学するなら「単願」、公立が本命の滑り止めなら「併願」を選択。確約基準の偏差値は単願の方が1〜2低く設定されることが多く、判定結果が変わります。</p>
+    </div></div>
+    <div class="howto-step"><div class="howto-num">3</div><div>
+      <h5>🔍 条件を入力して推奨校を絞り込み</h5>
+      <p>北辰偏差値・内申・通学時間・学費・エリアを入力。スライダーを動かすたびに結果が更新され、「✅確約ねらえる / ⚠️あと一歩 / ❌基準まで遠い」で表示します。</p>
+    </div></div>
+    <div class="howto-step"><div class="howto-num">4</div><div>
+      <h5>🗓️ 気になる校は「相談予定に」追加</h5>
+      <p>各校カードから個別相談会の予定として登録（拡張予定）。学校カードをタップすると確約までの流れ・詳細基準も確認できます。</p>
+    </div></div>
+    <div class="modal-note">
+      ⚠️ 掲載の基準は2024〜2025年度入試の公開情報をもとにした目安です。実際の基準は毎年変わり、コースや加点でも変動します。必ず各校の説明会・個別相談で最新情報をご確認ください。
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e){
+  if(!e || e.target===document.getElementById('modalOverlay')){
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+function addToTimeline(id){
+  const s=SCHOOL_DATA.find(x=>x.id===id);
+  alert(`「${s.name}」を個別相談の予定に追加しました（デモ）\n\n👉 9〜11月の個別相談会に、通知表＋北辰成績票を持参して参加しましょう。`);
+}
+
+function onSchoolNameSearch(q){
+  const clearBtn = document.getElementById('searchClearBtn');
+  const container = document.getElementById('nameSearchResults');
+  q = q.trim();
+  if(!q){ clearBtn.style.display='none'; container.innerHTML=''; return; }
+  clearBtn.style.display='flex';
+  const hits = SCHOOL_DATA.filter(s=> s.name.includes(q) || s.area.includes(q) || s.line.includes(q));
+  if(!hits.length){
+    container.innerHTML=`<div class="name-search-empty">🔍「${q}」に一致する学校が見つかりません</div>`;
+    return;
+  }
+  const reqKey = mode==='tan' ? 'hensachiTan' : 'hensachiHei';
+  const highlight = (str)=> str.replace(new RegExp(q,'g'), `<mark>${q}</mark>`);
+  container.innerHTML = `<div class="name-result-grid">${hits.map(s=>`
+    <div class="name-result-card" onclick="openSchoolModal(${s.id})">
+      <span class="nr-emoji">${s.emoji}</span>
+      <div class="nr-body">
+        <div class="nr-name">${highlight(s.name)}</div>
+        <div class="nr-meta">
+          <span>📍 ${s.area}</span>
+          <span>🚃 ${s.line}</span>
+          <span>💰 ${s.gakuhi}万円</span>
+        </div>
+      </div>
+      <div class="nr-hensachi">北辰${s[reqKey]}<small>以上</small></div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function clearSchoolSearch(){
+  document.getElementById('schoolNameInput').value='';
+  document.getElementById('searchClearBtn').style.display='none';
+  document.getElementById('nameSearchResults').innerHTML='';
+}
+
+function syncGradeButtons(){
+  document.querySelectorAll('.grade-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.grade===grade);
+  });
+}
+
+function setGrade(g){
+  grade = g;
+  localStorage.setItem('juken_grade', g);
+  TIMELINE_DATA = buildTimeline();
+  syncGradeButtons();
+  renderTimeline();
+}
+
+document.getElementById('todayDisplay').textContent=
+  '本日 '+today.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+syncGradeButtons();
+renderTimeline();
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
